@@ -1,0 +1,21 @@
+# Secrets : jamais dans Git
+.secrets/
+.env
+.env.*
+*.env
+
+# Fichiers locaux
+notes/pending/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+
+# Fichiers lourds des projets (restent sur le disque)
+projects/*/production/**/*.mp4
+projects/*/production/**/*.mov
+projects/*/production/**/*.mp3
+projects/*/production/**/*.wav
+projects/*/production/**/*.png
+projects/*/production/**/*.jpg
