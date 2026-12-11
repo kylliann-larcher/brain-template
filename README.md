@@ -23,7 +23,7 @@ git remote remove origin
 
 **2. Ouvre le dossier avec ton IA** (par exemple dans VS Code avec Claude Code ou Codex).
 
-**3. Dis-lui « Bonjour ».** Elle te pose 5 questions et remplit ta mémoire. C'est prêt.
+**3. Dis-lui « Bonjour ».** Elle te pose 5 questions et remplit ta mémoire. Avec Claude Code, elle te propose aussi d'activer la mémoire automatique. C'est prêt.
 
 Si elle ne te pose pas de questions, écris : « Lis AGENTS.md et suis-le ».
 
@@ -37,6 +37,26 @@ Si elle ne te pose pas de questions, écris : « Lis AGENTS.md et suis-le ».
 | « Fais-en un skill » | Elle enregistre la méthode pour la refaire seule |
 | « Connecte GitHub » | Elle branche l'outil et note comment s'en servir |
 
+## Mémoire automatique, 0 token (Claude Code)
+
+Même si tu oublies de dire « dream », chaque session est notée au journal : tes demandes, les fichiers modifiés, la dernière réponse. Un petit script lit la conversation déjà enregistrée sur ton ordinateur. Aucune IA n'est appelée, donc ça ne coûte rien.
+
+Ton IA te propose de l'activer à la première session. Pour le faire toi-même (il faut Python 3) :
+
+```bash
+python scripts/memoire.py --activer    # python3 sous macOS et Linux
+```
+
+Elle prend effet à la session suivante. Pour la couper, retire le bloc `hooks` de ton fichier de réglages locaux, dans le dossier `.claude`.
+
+## Les protections incluses (Claude Code)
+
+- Claude te demande confirmation avant un `git push`, la création d'un dépôt GitHub, l'envoi d'un mail, le partage ou la suppression d'un fichier Drive.
+- Il ne peut pas ouvrir directement les fichiers de `.secrets/`.
+- Sa mémoire interne est désactivée : tout reste dans tes fichiers, lisibles par n'importe quelle IA.
+
+Tu peux modifier ces règles dans `.claude/settings.json`.
+
 ## Ce qu'il y a dedans
 
 | Chemin | Rôle |
@@ -46,17 +66,10 @@ Si elle ne te pose pas de questions, écris : « Lis AGENTS.md et suis-le ».
 | `notes/` | Journal, tâches, idées |
 | `projects/` | Un dossier par projet |
 | `.agents/skills/` | Les compétences : `dream`, `skill-manager`, `connect-tool` |
+| `scripts/memoire.py` | La mémoire automatique |
 | `.secrets/` | Tes clés d'accès, jamais envoyées sur GitHub (créé au besoin) |
 
 ## En option, sous Windows
-
-**Rappels automatiques avec Claude Code.** Claude signale au démarrage ce qui reste à ranger et garde une trace des sessions fermées sans « dream ». Depuis le dossier :
-
-```powershell
-Copy-Item .claude\settings.windows.json .claude\settings.local.json
-```
-
-Si tu as déjà un fichier `settings.local.json` dans ce dossier, ajoute-y le bloc `hooks` à la main pour ne pas l'écraser.
 
 **Utiliser tes skills depuis n'importe quel autre dossier :**
 
@@ -70,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 powershell -ExecutionPolicy Bypass -File scripts\doctor.ps1 -Brief
 ```
 
-Sous macOS et Linux, tout le reste fonctionne : seuls ces trois scripts sont propres à Windows.
+Sous macOS et Linux, tout le reste fonctionne : seuls ces scripts PowerShell sont propres à Windows.
 
 ## Confidentialité
 

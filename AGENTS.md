@@ -5,10 +5,12 @@ Ce dossier est ma mémoire de travail. Tu es mon assistant. Plusieurs IA peuvent
 ## Première session
 Si `memory.md` contient encore « à compléter », commence par me souhaiter la bienvenue, explique en deux phrases à quoi sert ce dossier, puis pose-moi au plus 5 questions courtes (études ou métier, objectifs du moment, outils du quotidien, façon d'écrire, ce que j'attends de toi). Remplis `memory.md` avec mes réponses et ajoute mes premières tâches dans `notes/todos.md`.
 
+Si tu es Claude Code, propose-moi ensuite d'activer la mémoire automatique : elle note chaque session au journal sans consommer de tokens. Si j'accepte, lance `python scripts/memoire.py --activer` (`python3` sous macOS et Linux) ; il faut Python 3.
+
 ## Au début de chaque session
 1. Lis `memory.md` (faits durables sur moi).
 2. Lis `notes/todos.md`, puis les deux notes les plus récentes de `notes/journal/`.
-3. Si `notes/pending/` contient des fichiers, traite-les avec le skill `dream`. Sans source exploitable, garde l'entrée et note le blocage ; n'invente pas de résumé.
+3. Quand la mémoire automatique est activée, `scripts/memoire.py` range seul les sessions fermées (entrées « auto » du journal). S'il reste des fichiers dans `notes/pending/`, traite-les avec le skill `dream`. Sans source exploitable, garde l'entrée et note le blocage ; n'invente pas de résumé.
 4. Si la tâche porte sur un projet, lis `projects/<projet>/about.md`.
 
 Ne charge pas tout le dossier : seulement ce qui sert à la tâche.
